@@ -32,20 +32,85 @@ Ghi kết quả vào file table_out.txt theo cấu trúc ví dụ sau:
    10 17 10 15 10
    10.55*/
 #include <iostream>
+#include <cstdio>
 using namespace std;
+
 int main()
 {
     FILE *f = fopen("table_in.txt", "rt");
-    FILE *o = fopen("table_out.txt", "wt");
-    int m, n, a[100][100];
-    fscanf(f, "%d%d", &m, &n);
-    for (int i = 0; i < m; i++)
+    FILE *g = fopen("table_out.txt", "wt");
+    if (f == NULL || g == NULL)
+        return 1;
+
+    int m, n, a[250][250];
+
+    // Cau a: Doc du lieu voi chi so dong, cot bat dau tu 1
+    fscanf(f, "%d %d", &m, &n);
+    for (int i = 1; i <= m; i++)
     {
-        for (int j = 0; j < n; j++)
+        for (int j = 1; j <= n; j++)
+        {
             fscanf(f, "%d", &a[i][j]);
+        }
     }
 
+    // Cau b: Tim Max, Min va in tat ca vi tri co gia tri bang Max hoac Min
+    int Min = a[1][1];
+    int Max = a[1][1];
+    for (int i = 1; i <= m; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            if (a[i][j] < Min)
+                Min = a[i][j];
+            if (a[i][j] > Max)
+                Max = a[i][j];
+        }
+    }
+
+    fprintf(g, "Cau b:\n");
+    fprintf(g, "%d %d\n", Max, Min);
+    for (int i = 1; i <= m; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            if (a[i][j] == Max || a[i][j] == Min)
+            {
+                fprintf(g, "%d %d; ", i, j);
+            }
+        }
+    }
+    fprintf(g, "\n");
+
+    // Cau c: Thay the Max, Min bang (Max + Min) / 2 va tinh trung binh cong
+    int sothay = (Min + Max) / 2;
+    int sum = 0;
+    for (int i = 1; i <= m; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            if (a[i][j] == Min || a[i][j] == Max)
+            {
+                a[i][j] = sothay;
+            }
+            sum += a[i][j];
+        }
+    }
+    double tbc = (double)sum / (m * n);
+
+    fprintf(g, "Cau c:\n");
+    fprintf(g, "%d %d\n", m, n);
+    for (int i = 1; i <= m; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            fprintf(g, "%d ", a[i][j]);
+        }
+        fprintf(g, "\n");
+    }
+    fprintf(g, "%.2f", tbc);
+
     fclose(f);
-    fclose(o);
+    fclose(g);
     return 0;
 }
