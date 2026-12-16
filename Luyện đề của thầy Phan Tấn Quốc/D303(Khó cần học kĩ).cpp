@@ -11,54 +11,58 @@ b. Tìm một từ có nhiều ký tự nhất.
    - Kết quả câu b: excellent
 */
 #include <iostream>
-#include <cstring>
+#include <string>
 using namespace std;
-void kytumoitu(char *s);
-char *tudainhat(char *s);
+void demtukitu(string s);
+string tudainhat(string s);
 int main()
 {
-    char s[256] = "ChatGPT provides excellent support for research as well as many other tasks";
-    cout << "Kết quả câu a: ";
-    kytumoitu(s);
-    cout << endl;
-    cout << "Kết quả câu b: " << tudainhat(s) << endl;
+    string s;
+    cout << "Nhap chuoi s: ";
+    getline(cin, s);
+    cout << "Ket qua cau a: ";
+    demtukitu(s);
+    cout << "Ket qua cau b: " << tudainhat(s) << endl;
     return 0;
 }
-void kytumoitu(char *s)
+void demtukitu(string s)
 {
-    int l = strlen(s);
-    int dem = 0;
-    for (int i = 0; i < l; i++)
+    int dem = 0, n = s.length();
+    for (int i = 0; i < n; i++)
+    {
         if (s[i] != ' ')
             dem++;
-        else
+        else if (dem > 0)
         {
             cout << dem << " ";
             dem = 0;
         }
-    cout << dem << endl;
-}
-
-char *tudainhat(char *s)
-{
-    strcat(s, " ");
-    char *skq = new char[256];
-    int i = 0;
-    int max = 0;
-    while (i < strlen(s))
-    {
-        int j = i;
-        while (s[j] != ' ')
-            j++;
-        if (j - i + 1 > max)
-        {
-            max = j - i + 1;
-            int u = 0;
-            for (int k = i; k <= j; k++)
-                skq[u++] = s[k];
-        }
-        i = j + 1;
     }
-    skq[max - 1] = '\0';
-    return skq;
+    if (dem > 0)
+        cout << dem;
+    cout << endl;
+}
+string tudainhat(string s)
+{
+    int dem = 0, max = 0, vitri = 0, n = s.length();
+    for (int i = 0; i < n; i++)
+    {
+        if (s[i] != ' ')
+            dem++;
+        else
+        {
+            if (dem > max)
+            {
+                max = dem;
+                vitri = i - dem;
+            }
+            dem = 0;
+        }
+    }
+    if (dem > max)
+    {
+        max = dem;
+        vitri = n - dem;
+    }
+    return s.substr(vitri, max);
 }

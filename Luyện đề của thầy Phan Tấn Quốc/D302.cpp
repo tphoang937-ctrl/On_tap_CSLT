@@ -95,8 +95,10 @@ void sapxeptang(int &n, fraction p[])
     {
         for (int j = i + 1; j < n; j++)
         {
-            if p
-                [i].numerator *f[j].denominator > f[i].numerator *f[j].denominator
+            if (p[i].numerator * p[j].denominator > p[i].numerator * p[j].denominator)
+            {
+                swap(p[i], p[j]);
+            }
         }
     }
 }
