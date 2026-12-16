@@ -10,13 +10,15 @@ Kết quả câu a: 11.
 Kết quả câu b: 7 2 2 10 12 7 14 5 9 2 6.
 */
 #include <iostream>
+#include <string>
 using namespace std;
 int demsoluongtu(string s);
 void demtukitu(string s);
 int main()
 {
-    char s[256];
-    cin.getline(s, 256);
+    string s;
+    cout << "Nhập chuỗi s: ";
+    getline(cin, s);
     cout << "Kết quả câu a: " << demsoluongtu(s) << endl;
     cout << "Kết quả câu b: ";
     demtukitu(s);
@@ -24,22 +26,28 @@ int main()
 }
 int demsoluongtu(string s)
 {
+    if (s.empty())
+        return 0;
     int dem = 1;
-    for (int i = 0; i < s.length(); i++)
-        if (s[i] == 32)
+    for (size_t i = 0; i < s.length(); i++)
+        if (s[i] == ' ')
             dem++;
     return dem;
 }
 void demtukitu(string s)
 {
+    if (s.empty())
+        return;
     int dem = 0;
-    for (int i = 0; i < s.length(); i++)
-        if (s[i] != 32)
+    for (size_t i = 0; i < s.length(); i++)
+    {
+        if (s[i] != ' ')
             dem++;
         else
         {
             cout << dem << " ";
             dem = 0;
         }
+    }
     cout << dem << endl;
 }
