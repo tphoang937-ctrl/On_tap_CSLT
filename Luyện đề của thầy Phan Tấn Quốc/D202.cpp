@@ -15,8 +15,8 @@ const int MAXN = 100;
 void nhap(int a[MAXM][MAXN], int m, int n);
 void xuat(int a[MAXM][MAXN], int m, int n);
 int tong(int a[MAXM][MAXN], int m, int n);
-int tongdong(int a[MAXM][MAXN], int m, int n);
-int tongcot(int a[MAXM][MAXN], int m, int n);
+void tongdong(int a[MAXM][MAXN], int m, int n);
+void tongcot(int a[MAXM][MAXN], int m, int n);
 int main()
 {
     int m, n;
@@ -41,41 +41,43 @@ void nhap(int a[MAXM][MAXN], int m, int n)
 {
     cout << "Nhập lần lượt các giá trị cho mảng" << endl;
     for (int i = 0; i < m; i++)
-        for (int j = 0; j < m; j++)
+        for (int j = 0; j < n; j++)
             cin >> a[i][j];
     cout << "Hoàn tất việc nhập liệu" << endl;
 }
 void xuat(int a[MAXM][MAXN], int m, int n)
 {
     for (int i = 0; i < m; i++)
-        for (int j = 0; j < m; j++)
+    {
+        for (int j = 0; j < n; j++)
             cout << a[i][j] << " ";
-    cout << endl;
+        cout << endl;
+    }
 }
 
 int tong(int a[MAXM][MAXN], int m, int n)
 {
     int tong = 0;
     for (int i = 0; i < m; i++)
-        for (int j = 0; j < m; j++)
+        for (int j = 0; j < n; j++)
             tong += a[i][j];
     return tong;
 }
 
-int tongdong(int a[MAXM][MAXN], int m, int n)
+void tongdong(int a[MAXM][MAXN], int m, int n)
 {
     for (int i = 0; i < m; i++)
     {
         int tong = 0;
-        for (int j = 0; j < m; j++)
+        for (int j = 0; j < n; j++)
             tong += a[i][j];
         cout << tong << " ";
     }
 }
 
-int tongcot(int a[MAXM][MAXN], int m, int n)
+void tongcot(int a[MAXM][MAXN], int m, int n)
 {
-    for (int j = 0; j < m; j++)
+    for (int j = 0; j < n; j++)
     {
         int tong = 0;
         for (int i = 0; i < m; i++)

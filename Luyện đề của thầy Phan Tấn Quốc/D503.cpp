@@ -21,7 +21,21 @@ int demchusochan(int n)
 }
 int C(int n, int k)
 {
+    if (k < 0 || k > n)
+        return 0;
     if (k == 0 || k == n)
         return 1;
     return C(n - 1, k - 1) + C(n - 1, k);
+}
+int main()
+{
+    int x, n, k;
+    cout << "Nhap so nguyen duong n (cau a): ";
+    cin >> x;
+    cout << "So chu so chan: " << demchusochan(x) << endl;
+
+    cout << "Nhap n va k (cau b): ";
+    cin >> n >> k;
+    cout << "C(" << n << ", " << k << ") = " << C(n, k) << endl;
+    return 0;
 }

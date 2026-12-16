@@ -7,13 +7,15 @@ b. Cho số nguyên dương n và số thực x. Viết hàm tính S(n, x) = √
 Ví dụ: n = 5, x = 2 thì kết quả là 1.99759.
 */
 #include <iostream>
+#include <cmath>
 using namespace std;
 int dem(int t);
-double tong(int n, int x);
+double tong(int n, double x);
 
 int main()
 {
-    int t, n, x;
+    int t, n;
+    double x;
     t = 2025;
     n = 5;
     x = 2;
@@ -32,7 +34,7 @@ int dem(int t)
     }
     return temp;
 }
-double tong(int n, int x)
+double tong(int n, double x)
 {
     if (n == 1)
         return sqrt(x);

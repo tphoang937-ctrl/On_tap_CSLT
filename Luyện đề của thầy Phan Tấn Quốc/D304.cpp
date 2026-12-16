@@ -21,18 +21,69 @@ d. Ghi kết quả tìm được của câu b, câu c vào file văn bản num_o
 
 */
 #include <iostream>
+#include <cstdio>
 using namespace std;
+
+int laSNT(int x)
+{
+    if (x < 2)
+        return 0;
+    for (int i = 2; i * i <= x; i++)
+        if (x % i == 0)
+            return 0;
+    return 1;
+}
+
+int demSNT(int a[], int n)
+{
+    int dem = 0;
+    for (int i = 0; i < n; i++)
+        if (laSNT(a[i]))
+            dem++;
+    return dem;
+}
+
+void sapXepTang(int a[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = i + 1; j < n; j++)
+        {
+            if (a[i] > a[j])
+            {
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+
 int main()
 {
-    FILE *f;
+    FILE *f = fopen("num_input.txt", "rt");
+    if (f == NULL)
+        return 1;
+
     int n;
     int a[200];
-    f = fopen("num_input.txt", "rt");
     fscanf(f, "%d", &n);
     for (int i = 0; i < n; i++)
-    {
         fscanf(f, "%d", &a[i]);
-        cout << a[i] << ' ';
-    }
     fclose(f);
+
+    int soSNT = demSNT(a, n);
+    sapXepTang(a, n);
+
+    FILE *g = fopen("num_output.txt", "wt");
+    if (g == NULL)
+        return 1;
+
+    fprintf(g, "%d\n", soSNT);
+    for (int i = 0; i < n; i++)
+        fprintf(g, "%d ", a[i]);
+    fprintf(g, "\n");
+    fclose(g);
+
+    return 0;
 }

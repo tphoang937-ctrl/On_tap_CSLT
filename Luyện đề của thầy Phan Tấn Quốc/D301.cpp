@@ -13,11 +13,14 @@ e. Hàm main gọi thực hiện các hàm trên.
 Ví dụ: m = 4, n = 6. Kết quả câu b là 7, câu c là 121 82 130 194, câu d là 28.
 */
 #include <iostream>
+#include <climits>
 using namespace std;
 const int maxm = 100;
 const int maxn = 100;
 void input_array(int a[maxm][maxn], int &m, int &n);
 void output_array(int a[maxm][maxn], int m, int n);
+int is_prime(int x);
+int count_prime(int a[maxm][maxn], int m, int n);
 void tong(int a[maxm][maxn], int m, int n);
 int min_max_row(int a[maxm][maxn], int m, int n);
 int main()
@@ -27,6 +30,7 @@ int main()
     int a[maxm][maxn];
     input_array(a, m, n);
     output_array(a, m, n);
+    cout << "Số lượng số nguyên tố trong mảng a: " << count_prime(a, m, n) << endl;
     cout << "Tổng các phần tử trên từng dòng của mảng a:" << endl;
     tong(a, m, n);
     cout << "Giá trị nhỏ nhất trong các giá trị lớn nhất thuộc từng dòng: " << endl;
@@ -47,9 +51,29 @@ void input_array(int a[maxm][maxn], int &m, int &n)
 void output_array(int a[maxm][maxn], int m, int n)
 {
     for (int i = 0; i < m; i++)
+    {
         for (int j = 0; j < n; j++)
             cout << a[i][j] << " ";
-    cout << endl;
+        cout << endl;
+    }
+}
+int is_prime(int x)
+{
+    if (x < 2)
+        return 0;
+    for (int i = 2; i * i <= x; i++)
+        if (x % i == 0)
+            return 0;
+    return 1;
+}
+int count_prime(int a[maxm][maxn], int m, int n)
+{
+    int dem = 0;
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            if (is_prime(a[i][j]))
+                dem++;
+    return dem;
 }
 void tong(int a[maxm][maxn], int m, int n)
 {
@@ -59,22 +83,20 @@ void tong(int a[maxm][maxn], int m, int n)
         for (int j = 0; j < n; j++)
             temp += a[i][j];
         cout << "Tổng giá trị của hàng " << i << " là: " << temp << endl;
-        temp = 0;
     }
     cout << endl;
 }
 int min_max_row(int a[maxm][maxn], int m, int n)
 {
-    int min = INT_MAX;
+    int minVal = INT_MAX;
     for (int i = 0; i < m; i++)
     {
         int temp = a[i][0];
         for (int j = 1; j < n; j++)
             if (temp < a[i][j])
                 temp = a[i][j];
-        if (min > temp)
-            min = temp;
-        temp = 0;
+        if (minVal > temp)
+            minVal = temp;
     }
-    return min;
+    return minVal;
 }

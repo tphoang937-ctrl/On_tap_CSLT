@@ -8,6 +8,7 @@ d. Tính độ lớn |z| = √(a² + b²) và |w|.
 Ví dụ: z = 3 + 4i, w = 8 − 6i. Kết quả: z + w = 11 − 2i, z − w = −5 + 10i, |z| = 5, |w| = 10.
 */
 #include <iostream>
+#include <cmath>
 struct PhanSo
 {
     int thuc;
@@ -59,7 +60,10 @@ PhanSo hieu(PhanSo ps1, PhanSo ps2)
 }
 void xuat(PhanSo ps)
 {
-    cout << ps.thuc << " + " << ps.ao << "i" << endl;
+    if (ps.ao >= 0)
+        cout << ps.thuc << " + " << ps.ao << "i" << endl;
+    else
+        cout << ps.thuc << " - " << -ps.ao << "i" << endl;
 }
 double dolon(PhanSo ps)
 {

@@ -17,24 +17,28 @@ d. Sắp xếp dãy n phân số trên theo chiều tăng dần.
    - Kết quả câu c: 4
    - Kết quả câu d: 17/68 2/5 3/7 6/8 16/21 6/4 17/6
 */
+#include <iostream>
+using namespace std;
+const int MAXN = 1000;
 struct fraction
 {
     int numerator;
     int denominator;
 };
-#include <iostream>
-using namespace std;
 void nhap(int &n, fraction f[]);
 void xuat(int n, fraction f[]);
+int ucln(int a, int b);
+int sotoigian(fraction t);
 int demsotoigian(int n, fraction f[]);
-void sapxeptang(int &n, fraction f[]);
+void hoanVi(fraction &a, fraction &b);
+void sapxeptang(int n, fraction p[]);
 int main()
 {
     int n;
-    fraction f[n];
+    fraction f[MAXN];
     nhap(n, f);
     xuat(n, f);
-    cout << "/nDãy " << n << " gồm" << demsotoigian(n, f) << " số tối giản." << endl;
+    cout << "\nDãy " << n << " phân số gồm " << demsotoigian(n, f) << " phân số tối giản." << endl;
     sapxeptang(n, f);
     xuat(n, f);
 
@@ -58,46 +62,43 @@ void xuat(int n, fraction f[])
         cout << f[i].numerator << "/" << f[i].denominator << " ";
     cout << endl;
 }
-int ngto(int t)
+int ucln(int a, int b)
 {
-    if (t < 2)
-        return 0;
-    for (int i = 2; i * i < t; i++)
-        if (t % i == 0)
-            return 1;
-    return 0;
+    while (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
 }
 int sotoigian(fraction t)
 {
-    if (ngto(t.numerator))
-        if (ngto(t.denominator))
-            return 1;
-    return 0;
+    return ucln(t.numerator, t.denominator) == 1;
 }
 int demsotoigian(int n, fraction f[])
 {
-    int dem;
+    int dem = 0;
     for (int i = 0; i < n; i++)
         if (sotoigian(f[i]))
             dem++;
     return dem;
 }
-void swap(fraction &a, fraction &b)
+void hoanVi(fraction &a, fraction &b)
 {
-    fraction temp;
-    a = temp;
+    fraction temp = a;
     a = b;
     b = temp;
 }
-void sapxeptang(int &n, fraction p[])
+void sapxeptang(int n, fraction p[])
 {
     for (int i = 0; i < n - 1; i++)
     {
         for (int j = i + 1; j < n; j++)
         {
-            if (p[i].numerator * p[j].denominator > p[i].numerator * p[j].denominator)
+            if ((long long)p[i].numerator * p[j].denominator > (long long)p[j].numerator * p[i].denominator)
             {
-                swap(p[i], p[j]);
+                hoanVi(p[i], p[j]);
             }
         }
     }
