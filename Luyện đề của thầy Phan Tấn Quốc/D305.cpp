@@ -25,8 +25,6 @@ using namespace std;
 char *tachtubenphai(char s[])
 {
     char *p = strrchr(s, ' ');
-    if (p == NULL)
-        return s;
     return p + 1;
 }
 
@@ -34,24 +32,13 @@ int main()
 {
     FILE *f = fopen("str_input.txt", "rt");
     FILE *g = fopen("str_output.txt", "wt");
-    if (f == NULL || g == NULL)
-        return 1;
 
     char line[515];
     char longest[515] = "";
-    while (fgets(line, 515, f) != NULL)
+    while (fscanf(f, " %[^\n]", line) == 1)
     {
-        int len = (int)strlen(line);
-        while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
-        {
-            line[len - 1] = '\0';
-            len--;
-        }
-        if (len == 0)
-            continue;
-
         fprintf(g, "%s\n", tachtubenphai(line));
-        if (len > (int)strlen(longest))
+        if (strlen(line) > strlen(longest))
             strcpy(longest, line);
     }
     fprintf(g, "%s\n", longest);
