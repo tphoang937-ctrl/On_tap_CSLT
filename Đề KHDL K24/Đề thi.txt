@@ -1,0 +1,44 @@
+TRƯỜNG ĐẠI HỌC SÀI GÒN
+ĐỀ THI KẾT THÚC HỌC PHẦN
+Học phần: Cơ sở lập trình
+Mã học phần: 858009
+ĐỀ THI SỐ 2
+Thời gian làm bài: 90 phút, không kể thời gian phát đề
+Học kỳ: 1 | Năm học: 2025 – 2026
+Trình độ đào tạo: Đại học | Hình thức đào tạo: Chính quy
+
+Sinh viên KHÔNG sử dụng tài liệu.
+
+Câu 1. (2 điểm)
+a) Viết chương trình nhập vào một số nguyên dương n. Hãy tính tổng các chữ số của số nguyên đó.
+   Ví dụ: n = 2025 thì kết quả là 9.
+b) Hãy cho biết kết quả của đoạn chương trình sau:
+   int main()
+   {
+   int ar[] = {12,10,11,18,13,6}, *p;
+   p = &ar[0];   printf("%d ", *p);
+   p = &ar[3];   printf("%d ", *p);
+   *p = *p + 100;printf("%d ", ar[3]);
+   p = p - 2;    printf("%d ", *p);
+   return 0;
+   }
+
+Câu 2. (3 điểm)
+a) Viết hàm kiểm tra số chính phương.
+b) Cho một mảng gồm n số nguyên. Hãy viết chương trình tìm số chính phương lớn nhất trong mảng.
+c) Hãy viết chương trình nhập vào một số nguyên dương N. Tìm tất cả các bộ ba số nguyên dương (x, y, z) thỏa mãn: x^2 + y^2 = z^2 với x, y, z <= N.
+
+Câu 3. (3 điểm)
+Cho chuỗi ký tự S, giả thiết đầu và cuối chuỗi không có khoảng trắng và giữa các từ chỉ có duy nhất một khoảng trắng. Viết chương trình gồm các yêu cầu:
+a) Đếm xem chuỗi S có bao nhiêu từ.
+b) Xuất chuỗi S ở dạng chuẩn hóa; trong đó ký tự đầu tiên của mỗi từ được in hoa, các ký tự còn lại được in thường.
+
+Câu 4. (2 điểm)
+Viết chương trình gồm các yêu cầu:
+a) Khai báo cấu trúc phân số có tên là PhanSo; trong đó tử số và mẫu số là các số nguyên dương. Hãy viết hàm nhập và xuất phân số theo mô tả sau:
+   void nhap(PhanSo &ps)
+   void xuat(PhanSo ps)
+b) Tính hiệu hai phân số và in kết quả ở dạng phân số tối giản.
+
+--- Hết ---
+Cán bộ coi thi không giải thích gì thêm.

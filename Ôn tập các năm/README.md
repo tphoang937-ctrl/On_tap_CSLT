@@ -1,0 +1,22 @@
+# Ôn tập các năm — Cơ sở lập trình (SGU)
+
+Thư mục tổng hợp **9 đề thi các năm** đã được số hoá chuẩn Markdown (đồng bộ bản LaTeX/PDF lưu tại `Hành Lang Tài Liệu`) cùng **bộ đề trọng tâm 20%** đối chiếu với toàn bộ đề thi, bài giảng và bài tập sẵn có trong repo `On_tap_CSLT`.
+
+## 1. Danh mục 9 đề thi đã xử lý
+
+| STT | File Markdown | Năm học | Mã HP | Nội dung chính | Đối chiếu repo `On_tap_CSLT` |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| 1 | [CSLT_CNTT_CLC_HK1_2019-2020.md](./CSLT_CNTT_CLC_HK1_2019-2020.md) | HK1 2019–2020 (CLC) | — | C1: PT bậc 2; C2: Đếm ngày từ `1/1/1` đến `d/m/y`; C3: Max mảng & đếm SNT đối xứng; C4: Mảng 2D phân số (max, tổng tối giản) | C1 trùng `Bài 1.5`; C2, C3b, C4 **mới (chưa có trong 6 đề sẵn)** |
+| 2 | [CSLT_841020_HK2_DTU_2019-2020_De1.md](./CSLT_841020_HK2_DTU_2019-2020_De1.md) | HK2-DTU 2019–2020 | `841020` | C1: PT bậc 2; C2: Đếm SNT, tổng chữ số, SNT nhỏ nhất $>n$; C3: Tổng, SNT, dãy con liên tiếp tăng dài nhất; C4: Đếm phân số $<1$, max tối giản | C4 trùng dạng `ĐỀ THI 1 (841302) 5A` & `ĐỀ THI_04`; C3c trùng `Bài 4.4a` (**chưa ra trong 6 đề sẵn**) |
+| 3 | [CSLT_841020_HK1_2020-2021_De1_A.md](./CSLT_841020_HK1_2020-2021_De1_A.md) | HK1 2020–2021 (1A) | `841020` | C1: Tổng $1 + \frac{1}{3} + \dots + \frac{1}{2N+1}$; C2: Nhập $N>0$, tổng ước dương, SNT $>N$; C3: Mảng (chẵn $<2020$, tổng chữ số); C4: Phân số (nhập/in, tối giản, so sánh `1/0/-1`) | Hàm so sánh phân số `1/0/-1` & tổng ước dương **chưa ra trong 6 đề sẵn** |
+| 4 | [CSLT_841020_HK1_2020-2021_De1_B.md](./CSLT_841020_HK1_2020-2021_De1_B.md) | HK1 2020–2021 (1B) | `841020` | C1: Tổng chữ số, đếm SNT, liệt kê SNT đối xứng $\le n$; C2: Mảng (max, tổng chữ số, sort); C3: 3 phân số $P,Q,R$ (max, tổng tối giản) | C1c trùng `Bài 3.2a` (**chưa ra trong 6 đề sẵn**); C2 gần `Đề HK2-DTU 20-21 C2` |
+| 5 | [CSLT_841302_HK2_DTU_2020-2021_De1.md](./CSLT_841302_HK2_DTU_2020-2021_De1.md) | HK2-DTU 2020–2021 | `841302` | C1: Đếm SNT, SNT $>n$; C2: Số hoàn chỉnh, tổng chữ số từng số, sort; C3: Bảng $m\times n$ (max, tổng dòng, đếm chẵn cột); C4: OXY (góc phần tư, cặp gần nhất, đường thẳng $3x+4y+1=0$) | C3 là biến thể của `ĐỀ THI_02 C2` & `Đề KHDL K23 C2`; C4 trùng `Bài 5.2` |
+| 6 | [CSLT_841020_HK1_2022-2023_De2.md](./CSLT_841020_HK1_2022-2023_De2.md) | HK1 2022–2023 (Đề 2) | `841020` | C1: Lãi suất vay dư nợ giảm dần (tính tay + code); C2: Bảng chi phí công việc–thợ (min, vị trí min, TB dòng/cột); C3: Chọn 3A (OXY) hoặc 3B (Hình chữ nhật) | C1 trùng `Bài 2.4`; C2 & 3B là dạng ứng dụng thực tế ít gặp trong 6 đề mẫu |
+| 7 | [CSLT_841020_HK1_2023-2024_De1_CLC.md](./CSLT_841020_HK1_2023-2024_De1_CLC.md) | HK1 2023–2024 (CLC) | `841020` | C1: `prime`, `gcd`; C2: Mảng 2D (`count_prime`, `sum_row`, `min_max_row`); C3: Dãy phân số (`struct fraction`, đếm tối giản, sort) | **C2 & C3 trùng nguyên văn** với `ĐỀ THI_03 C1 & C2` trong [Đề thi chương trình số 1.txt](../Luyện%20đề%20của%20thầy%20Phan%20Tấn%20Quốc/Đề%20thi%20chương%20trình%20số%201.txt) |
+| 8 | [CSLT_841302_De1.md](./CSLT_841302_De1.md) | Không ghi năm (Đề 1) | `841302` | C1: 4 số không mảng (sort, khoảng cách min); C2: Đệ quy tổng chữ số & $1+\dots+1/n$; C3: Mảng (SNT/CP, max/min/TBC, tần số); C4: Chọn 5A (phân số) hoặc 5B (OXY) | C1 trùng `Bài 1.4b, 1.8b`; C2 trùng `Bài 3.3c, 3.4c`; C3c giống `Bài 4.5c` |
+| 9 | [CSLT_841302_De2.md](./CSLT_841302_De2.md) | Không ghi năm (Đề 2) | `841302` | C1: Hệ PT 2 ẩn; C2: Dãy $x_n = x_{n-1} + (n-1)x_{n-2}$ (tính tay $x_7$, đệ quy, lặp); C3: Hoàn chỉnh, Armstrong, cặp tổng $m$, nguyên tố cùng nhau; C4: Chọn 5A (phân số 3 cụm) hoặc 5B (OXY) | C1 trùng `Bài 1.6`; C2 trùng `Bài 3.5`; C3 trùng `Bài 4.1`; 5Ac phân loại 3 cụm **chưa ra ở các đề khác** |
+
+## 2. Bộ đề ôn tập trọng tâm 20% (Mục tiêu khóa chặt >= 8,0 điểm)
+
+- Bản TXT: [Bo_de_on_tap_20_trong_tam.txt](./Bo_de_on_tap_20_trong_tam.txt) — Chiến lược khóa chặt **>= 8,0 điểm** (phân bổ điểm/thời gian 5 câu × 2,0đ, 12 khung code cốt lõi, danh sách ý 9–10đ tránh sa lầy), phân tích trên toàn bộ **16 đề** (9 đề ảnh + `Đề KHDL K23` + 5 đề thầy Phan Tấn Quốc + `Đề thực hành giữa kì`), phân loại rõ **câu gần giống**, **câu chưa ra** (tách 2 tầng: nên ôn lấy 8đ vs phân loại 9–10đ), **câu ôn thêm**, và **3 đề thi thử ăn trọn 8đ** đã kiểm chứng số liệu ví dụ.
+- Bản PDF trình bày chuẩn (9 trang A4, kèm bìa & mục lục): [Bo_de_on_tap_20_trong_tam_8d.pdf](./Bo_de_on_tap_20_trong_tam_8d.pdf) (đồng bộ bản `.tex` và `.pdf` tại `Hành Lang Tài Liệu`).

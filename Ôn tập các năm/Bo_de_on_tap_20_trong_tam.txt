@@ -1,0 +1,441 @@
+================================================================================
+     BỘ ĐỀ ÔN TẬP TRỌNG TÂM 20% — MỤC TIÊU KHÓA CHẶT >= 8,0 ĐIỂM (CSLT 858009)
+     Tổng hợp & đối chiếu: 9 đề mới (2019–2024) + 7 đề sẵn trong On_tap_CSLT
+================================================================================
+
+Nguồn đối chiếu (16 đề + bộ bài tập 8 chương):
+- 9 đề mới vừa số hoá trong `Ôn tập các năm/`:
+  [1] 2019-2020 HK1 CNTT CLC          [2] 2019-2020 HK2-DTU (841020)
+  [3] 2020-2021 HK1 Đề 1A (841020)    [4] 2020-2021 HK1 Đề 1B (841020)
+  [5] 2020-2021 HK2-DTU (841302)      [6] 2022-2023 HK1 Đề 2 (841020)
+  [7] 2023-2024 HK1 CLC (841020)      [8] 841302 Đề 1 (không ghi năm)
+  [9] 841302 Đề 2 (không ghi năm)
+- 7 đề & bộ ôn sẵn có trong `On_tap_CSLT`:
+  [10] Đề KHDL K23 (HK1 2024-2025, 858009)
+  [11..15] ĐỀ THI_01 .. ĐỀ THI_05 (`Luyện đề của thầy Phan Tấn Quốc`)
+  [16] Đề thực hành (giữa kì) + `Các bài ôn thi CSLT HK1 26-27 thầy P.T.Quốc` + `Chương 1..8`
+
+
+================================================================================
+PHẦN 1 — CHIẾN LƯỢC KHÓA CHẶT 8,0 ĐIỂM (PHÂN BỔ ĐIỂM, THỜI GIAN & BỎ Ý 9–10Đ)
+================================================================================
+
+1.1. BẢNG PHÂN BỔ ĐIỂM & THỜI GIAN (FORM 858009: 5 CÂU x 2,0Đ = 10Đ / 90 PHÚT)
+--------------------------------------------------------------------------------
+Mục tiêu thực tế: làm chắc 8,5–9,0 điểm trong 75 phút, dành 15 phút rà lỗi ->
+khóa sàn >= 8,0 điểm kể cả khi trừ nhẹ lỗi trình bày.
+
+  Câu   Chủ đề cố định            Mục tiêu điểm   Thời gian   Mức độ bắt buộc
+  ----  ------------------------  -------------   ---------   -----------------
+  C1    Hàm số học / Đệ quy       2,0 / 2,0 đ     10 phút     BẮT BUỘC ĂN TRỌN
+  C2    Mảng 1 chiều / 2 chiều    2,0 / 2,0 đ     15 phút     BẮT BUỘC ĂN TRỌN
+  C3    Struct (Phân số/OXY/HCN)  2,0 / 2,0 đ     15 phút     BẮT BUỘC ĂN TRỌN
+  C4    Chuỗi ký tự (char/string) 1,5–2,0 / 2,0đ  15 phút     ĂN CHẮC Ý ĐẾM/TÁCH
+  C5    File văn bản (1D/2D/str)  1,5–2,0 / 2,0đ  20 phút     ĂN CHẮC ĐỌC+GHI
+  --    Rà biên dịch & chỉ số     --              15 phút     SOÁT BẪY MẤT ĐIỂM
+  -----------------------------------------------------------------------------
+  TỔNG KỲ VỌNG: 9,0 – 10,0 đ  |  SÀN AN TOÀN: >= 8,0 đ
+
+1.2. DANH SÁCH "KHÔNG SA LẦY" (Ý PHÂN LOẠI 9–10Đ ĐƯỢC PHÉP BỎ KHI THIẾU GIỜ)
+--------------------------------------------------------------------------------
+Khi đang nhắm chắc 8,0đ, tuyệt đối KHÔNG để sa lầy 30–40 phút vào các ý sau
+nếu chưa làm xong 4–5 câu cơ bản:
+  - Đếm tổng số ngày từ 1/1/1 đến d/m/y (dễ sai năm nhuận & tháng 2).
+  - Phần tử "yên ngựa" trên ma trận 2D hoặc tìm hình vuông `2x2` đồng giá trị.
+  - Phân loại & sắp xếp phân số thành 3 cụm `< 1, = 1, > 1`.
+  - Đếm số `a[i]` thỏa `a[j] + a[k] = a[i]` (bộ 3 chỉ số khác nhau).
+  - Dãy con liên tiếp tăng dài nhất (nếu quên reset `cur = 1` dễ sai biên).
+  - Mảng 2 chiều phân số; chèn/xóa chuỗi con phức tạp (`Bài 7.4`).
+  - Tìm khoảng cách min của 4 số KHÔNG được dùng mảng (`841302 Đề 1 C1`).
+  - Chương 6 (Con trỏ nâng cao / Danh sách liên kết đơn / Cây BST).
+
+1.3. 12 KHUNG CODE CỐT LÕI (THUỘC LÒNG ĐỂ GÕ TRONG 5–10 PHÚT/CÂU)
+--------------------------------------------------------------------------------
+Đây là 20% mẫu code lặp lại trên >80% đề thi:
+
+[K01] Số nguyên tố (`prime`):
+      `if (n < 2) return 0; for (int i = 2; i * i <= n; i++) if (n % i == 0) return 0; return 1;`
+[K02] Tách chữ số (`tongChuSo` / `demChuSo` / `Armstrong`):
+      `while (n > 0) { int cs = n % 10; ...; n /= 10; }` (giữ `tmp = n` nếu cần so sánh cuối!)
+[K03] Ước chung lớn nhất Euclid (`gcd`):
+      `while (b != 0) { int r = a % b; a = b; b = r; } return a;`
+[K04] Số hoàn chỉnh & Số chính phương:
+      - Hoàn chỉnh: `n > 1`, tổng ước từ `1..n/2` bằng `n` (VD: `6, 28, 496`).
+      - Chính phương: `int r = sqrt(n); return n >= 0 && r * r == n;`.
+[K05] Mảng 2 chiều (`m` dòng, `n` cột):
+      - Tổng từng dòng: vòng `i` ngoài (`0..m-1`), `s = 0` trong `i`, vòng `j` (`0..n-1`).
+      - Tổng từng cột / đếm chẵn từng cột: vòng `j` ngoài (`0..n-1`), reset `s = 0` trong `j`.
+      - `min_max_row`: tìm `maxRow` của từng dòng `i`, lấy `min` của các `maxRow`.
+[K06] Struct Phân số (`numerator`, `denominator`):
+      - Tối giản: `int g = gcd(abs(f.num), abs(f.den)); f.num /= g; f.den /= g;`
+      - So sánh 2 phân số (tránh sai số!): `(long long)a.num * b.den > (long long)b.num * a.den` (mẫu > 0).
+      - Cộng dồn: rút gọn NGAY sau mỗi lần cộng để không tràn `int`.
+[K07] Struct Điểm OXY (`x`, `y`):
+      - Khoảng cách: `sqrt(pow(a.x - b.x, 2) + pow(a.y - b.y, 2))` (nhớ `#include <cmath>`).
+      - Trục tọa độ: `x == 0 || y == 0`; 4 góc phần tư dùng `>` và `<` nghiêm ngặt.
+[K08] Duyệt từ trong chuỗi TỔNG QUÁT (chạy đúng cho cả 1 space lẫn nhiều space):
+      ```cpp
+      int len = 0; // độ dài từ hiện tại
+      for (int i = 0; ; i++) {
+          if (s[i] != ' ' && s[i] != '\0') len++;
+          else {
+              if (len > 0) { /* xong 1 từ từ [i-len .. i-1] */ len = 0; }
+              if (s[i] == '\0') break;
+          }
+      }
+      ```
+[K09] Tách từ bên phải nhanh: bỏ space cuối nếu có, lùi `i` tới khi gặp `' '` hoặc `-1`, in từ `i+1`.
+[K10] Đọc File 1D: `ifstream fin("num_input.txt"); fin >> n; for (int i=0; i<n; i++) fin >> a[i];`
+[K11] Đọc File 2D: `fin >> m >> n; for (int i=0; i<m; i++) for (int j=0; j<n; j++) fin >> a[i][j];`
+[K12] Đọc File nhiều dòng chuỗi: `while (fin.getline(s, 512))` (nhớ cắt `'\r'` cuối dòng nếu có).
+
+1.4. 5 BẪY HAY TRỪ 0,25–0,5Đ NHẤT KHI ĐÃ LÀM ĐÚNG HƯỚNG
+--------------------------------------------------------------------------------
+  1. Chỉ số 0-based (`0..n-1`) vs 1-based (`1..m`, `1..n`) — sai vị trí đầu ra!
+  2. Quên `cin.ignore()` trước `cin.getline()` sau `cin >>` khi nhập `struct`.
+  3. Chia nguyên `1 / i` thay vì `1.0 / i` hoặc `a.tu / a.mau` khi so sánh phân số.
+  4. Dùng `while (!fin.eof())` làm đọc dư 1 dòng rỗng cuối file.
+  5. Ghi sai tên file hoa/thường (`num_inp.txt` vs `num_input.txt`, `table.inp` vs `table.txt`).
+
+
+================================================================================
+PHẦN 2 — NHỮNG CÂU GẦN GIỐNG / TẦN SUẤT CAO NHẤT (XƯƠNG SỐNG 6,0–7,0 ĐIỂM)
+================================================================================
+
+Đây là 8 dạng lặp lại giữa 9 đề ảnh và 7 đề trong repo. Nắm vững 8 dạng này là
+nắm chắc 6,0–7,0 điểm nền tảng trước khi cộng thêm 1,5–2,5 điểm từ Phần 3 & 4.
+
+[GG-01] [C1 — 2,0đ] Số nguyên tố, tổng chữ số, SNT nhỏ nhất > n, GCD
+  - Nguồn lặp: 2019-2020 HK2-DTU C2; 2020-2021 1A C2c; 2020-2021 1B C1;
+    2020-2021 HK2-DTU 841302 C1; 2023-2024 CLC C1; ĐỀ THI_02 C1; Đề KHDL K23 C1.
+  - Yêu cầu cốt lõi:
+    a. `int prime(int n)` trả về `1` nếu nguyên tố, `0` nếu không.
+    b. Tính tổng chữ số của `n`; đếm số nguyên tố từ `1` đến `n`.
+    c. Tìm số nguyên tố nhỏ nhất lớn hơn `n`.
+    d. `int greatest_common_divisor(int a, int b)`.
+  - Ví dụ kiểm chứng:
+    n = 21 -> đếm SNT: 8, tổng chữ số: 3, SNT > n: 23 | n = 64 -> 18, 67 | n = 2025 -> 9.
+
+[GG-02] [C1/C2 — 2,0đ] Mảng 1 chiều: SNT, chính phương, hoàn chỉnh, tổng chữ số, sort
+  - Nguồn lặp: 2020-2021 1A C3; 2020-2021 1B C2; 2020-2021 HK2-DTU 841302 C2;
+    2019-2020 HK2-DTU C3; 841302 Đề 1 C3; Đề thực hành giữa kỳ; ĐỀ THI_04 C2.
+  - Yêu cầu cốt lõi:
+    a. Đếm SNT, số chính phương, số hoàn chỉnh trong mảng.
+    b. Tính tổng chữ số từng phần tử hoặc cả mảng; kiểm tra tồn tại chẵn < 2020.
+    c. Sắp xếp mảng tăng dần.
+
+[GG-03] [C2 — 2,0đ] Mảng 2 chiều: Đếm SNT, tổng dòng/cột, chẵn theo cột, min_max_row
+  - Nguồn lặp: 2023-2024 CLC C2 (TRÙNG ĐỀ THI_03 C1); 2020-2021 HK2-DTU 841302 C3;
+    ĐỀ THI_02 C2; Đề KHDL K23 C2.
+  - Ví dụ kiểm chứng (m=4, n=6):
+    10 29 20 21 15 26 | 3 24 12 28 13 2 | 27 22 19 30 9 23 | 10 18 16 22 101 27
+    -> đếm SNT: 7 | tổng dòng: 121 82 130 194 | min_max_row: 28.
+
+[GG-04] [C3 — 2,0đ] Struct Phân số: nhập/xuất, đếm tối giản, < 1, max, tổng, sort
+  - Nguồn lặp: 2023-2024 CLC C3 (TRÙNG ĐỀ THI_03 C2); 2020-2021 1A C4;
+    2020-2021 1B C3; 2019-2020 HK2-DTU C4; 841302 Đề 1 5A; 841302 Đề 2 5A.
+  - Lưu ý 8đ: Mọi ý của bài phân số đều dùng chung 2 hàm nhỏ `gcd` và `rutGon`
+    -> làm được 1 bài là ăn trọn 2,0đ của cả cụm đề phân số.
+
+[GG-05] [C3 — 2,0đ] Struct Điểm OXY: góc phần tư, cặp gần nhất / xa nhất
+  - Nguồn lặp: 2020-2021 HK2-DTU 841302 C4; 2022-2023 Đề 2 3A;
+    841302 Đề 1 5B; 841302 Đề 2 5B; Bài 5.2.
+  - Bẫy 0,25đ: Thứ tự cặp điểm trong ví dụ xuất 1-based (`i+1`, `j+1`), khoảng
+    cách không làm tròn thô kiểu `int`.
+
+[GG-06] [C3 — 2,0đ] Hình chữ nhật (`struct rectangle`): max diện tích & tổng diện tích
+  - Nguồn lặp: 2022-2023 Đề 2 3B; ĐỀ THI_02 C3; Đề KHDL K23 C3.
+
+[GG-07] [C4 — 2,0đ] Xử lý từ trong chuỗi (đếm từ, độ dài mỗi từ, từ trái/phải, từ max)
+  - Nguồn lặp: ĐỀ THI_01..05 C4; ĐỀ THI_03 C3; Đề KHDL K23 C4; Cau_1.cpp.
+  - Chiến lược 8đ: Chỉ cần thuộc khung `[K08]` là xử lý sạch cả đề 1 space lẫn
+    nhiều space (ĐỀ THI_05 C4).
+
+[GG-08] [C5 — 2,0đ] File văn bản 1D (`num_input.txt`), 2D (`table.inp`), chuỗi (`str_input.txt`)
+  - Nguồn lặp: ĐỀ THI_01..05 C5; Đề KHDL K23 C5; Cau_3.cpp; Bài 8.1..8.9.
+
+
+================================================================================
+PHẦN 3 — NHỮNG CÂU CHƯA RA TRONG REPO `On_tap_CSLT` (PHÂN TẦNG THEO MỤC TIÊU 8Đ)
+================================================================================
+
+3A. NHÓM NÊN ÔN NGAY ĐỂ KHÓA CHẮC MỐC 8,0 ĐIỂM (DỄ ĂN ĐIỂM TRỌN VẸN)
+--------------------------------------------------------------------------------
+[CR-01] Nhập kiểm tra điều kiện lặp + Tổng tất cả ước dương + So sánh phân số 1/0/-1
+  - Nguồn: 2020-2021 HK1 Đề 1A (C2a,b & C4c).
+  - Yêu cầu: `do { cin >> N; } while (N <= 0);`; tổng ước dương của N;
+    hàm `int cmp(PS x, PS y)` trả về `1` nếu `x > y`, `0` nếu `x == y`, `-1` nếu `x < y`.
+
+[CR-02] Lãi suất vay ngân hàng theo số dư nợ giảm dần (2022-2023 HK1 Đề 2 — C1)
+  - Công thức đã cho sẵn ngay trong đề:
+    `gocThang = t / m;`
+    `tongLai += (t - k * gocThang) * (p / 100.0 / 12.0);` (với `k = 0..m-1`).
+  - Ví dụ kiểm chứng:
+    t = 72000000, m = 12, p = 12 -> tổng trả = 76680000.
+    t = 120000000, m = 24, p = 12 -> tổng trả = 135000000.
+
+[CR-03] Bảng chi phí phân công m công việc - n thợ (2022-2023 HK1 Đề 2 — C2)
+  - Yêu cầu (1-based!): tìm min của bảng; liệt kê cặp `(i, j)` đạt min;
+    tính trung bình từng dòng (chia `n`) và trung bình từng cột (chia `m`).
+  - Bẫy: dùng `1.0 * sum / n`, chú ý chỉ số bắt đầu từ `1`.
+
+[CR-04] OXY: Đường thẳng 3x + 4y + 1 = 0, điểm trên/dưới trục hoành, cặp xa nhất
+  - Nguồn: 2020-2021 HK2-DTU 841302 C4c; 841302 Đề 1 & 2 (Phần 5B).
+  - Mẹo ăn trọn: Tính `val = 3*P[i].x + 4*P[i].y + 1` -> `val > 0` (trên),
+    `val < 0` (dưới), `val == 0` (thuộc). Tìm cặp xa nhất giống hệt cặp gần nhất,
+    chỉ đổi dấu `<` thành `>` và khởi tạo `maxD = -1`.
+
+[CR-05] Dãy truy hồi x_n = x_{n-1} + (n-1)*x_{n-2} (841302 Đề 2 — C2)
+  - Yêu cầu: tính tay `x_7` (`x1=1, x2=1, x3=3, x4=6, x5=18, x6=48, x7=156`),
+    viết hàm đệ quy và hàm không đệ quy.
+
+[CR-06] Đếm cặp nguyên tố cùng nhau & Đếm số Armstrong (841302 Đề 2 — C3)
+  - Yêu cầu: hai vòng `for` `i < j` kiểm tra `gcd(a[i], a[j]) == 1`.
+  - Số Armstrong `k` chữ số: `sum(pow(cs, k)) == n_ban_dau` (nên viết hàm
+    lũy thừa nguyên `luyThua(int a, int k)` thay cho `pow()` để tránh sai số double!).
+
+[CR-07] Tần số xuất hiện của các số & giá trị max xuất hiện bao nhiêu lần (841302 Đề 1 — C3c)
+  - Yêu cầu: đếm số lần xuất hiện của `maxVal` trong mảng (chỉ cần 1 vòng `for`!)
+    và đếm tần số từng phần tử (dùng mảng `daDem[]` hoặc mảng đếm nhỏ).
+
+[CR-08] Giải phương trình bậc 2 & Giải hệ PT bậc nhất 2 ẩn (CLC 19-20 C1; 841302 Đề 2 C1)
+  - Ghi nhớ xét đủ `a == 0` (PT bậc 2) và `D == 0` (hệ 2 ẩn: `D = a1*b2 - a2*b1`).
+
+3B. NHÓM PHÂN LOẠI 9–10 ĐIỂM (BIẾT Ý TƯỞNG — KHÔNG SA LẦY KHI MỤC TIÊU LÀ 8Đ)
+--------------------------------------------------------------------------------
+  - Đếm ngày từ `1/1/1` đến `d/m/y` (`CLC 19-20 C2`, VD `3/2/1 -> 34`).
+  - Phân loại phân số 3 cụm `< 1, = 1, > 1` (`841302 Đề 2 5Ac`).
+  - Dãy con liên tiếp tăng dài nhất (`2019-2020 HK2-DTU C3c`, VD `-> 3`).
+  - Số nguyên tố đối xứng `p = (p_truoc + p_sau)/2` (`2020-2021 1B C1c`, VD `65 -> 5, 53`).
+  - Mảng 2 chiều phân số (`CLC 19-20 C4`, VD `-> 5/3; 65/12`).
+  - Sắp xếp & khoảng cách gần nhất 4 số KHÔNG dùng mảng (`841302 Đề 1 C1`).
+
+
+================================================================================
+PHẦN 4 — NHỮNG CÂU ÔN THÊM SÁT MỐC 8,0 ĐIỂM (LỌC TỪ CHƯƠNG 1–8 & THẦY P.T.QUỐC)
+================================================================================
+
+Chỉ giữ đúng 4 dạng có khả năng xuất hiện cao ở Câu 1–5 trong đề KHDL mới:
+
+[OT-01] Chuẩn hoá chuỗi (xoá space thừa + viết hoa đầu từ) & Đếm nguyên âm/phụ âm
+  - Nguồn: `Cau_1.cpp` thầy Quốc, `Bài 7.1a`, `Bài 7.5`.
+  - Lưu ý: viết hoa chữ đầu từ bằng ASCII (`c >= 'a' && c <= 'z'` -> `c -= 32`),
+    không dùng `strrev` (lỗi trên macOS/GCC chuẩn).
+
+[OT-02] Struct Thí sinh / Nhân viên có chuỗi (`char[]`) + lọc + sắp xếp
+  - Nguồn: `Cau_2.cpp` thầy Quốc, `Bài 5.4`, `Bài 6.2`, `Bài 7.6`.
+  - Lưu ý sống còn: `cin >> ...; cin.ignore(); cin.getline(ds[i].hoten, 50);`.
+
+[OT-03] File bảng 2D + sắp xếp bảng qua chỉ số 1D & File tần suất ký tự `input.txt`
+  - Nguồn: `Cau_3.cpp` thầy Quốc (`a[i/n][i%n]`), `Bài 8.9` (`input.txt -> output.txt`).
+  - Tần suất chữ thường từ `input.txt`: dùng `int cnt[26] = {0};`, đọc từng
+    ký tự hoặc `getline`, bỏ `' '`, in các chữ có `cnt[i] > 0`.
+
+[OT-04] Đệ quy cơ bản thường gặp ở Câu 1: `C(n, k)` và đếm chữ số chẵn
+  - Nguồn: `ĐỀ THI_05 C3` (`C(n, 0) = C(n, n) = 1`, `C(n, k) = C(n-1, k-1) + C(n-1, k)`).
+
+
+================================================================================
+PHẦN 5 — 3 ĐỀ THI THỬ "ĂN TRỌN 8,0 ĐIỂM" (FORM 858009: 5 CÂU x 2,0Đ — 90 PHÚT)
+================================================================================
+
+--------------------------------------------------------------------------------
+ĐỀ THI THỬ SỐ 1 — KHÓA SÀN 8,0Đ BẰNG NHÓM CÂU TẦN SUẤT CAO NHẤT
+--------------------------------------------------------------------------------
+
+Câu 1. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 10 phút]
+a. (1,0đ) Viết hàm đệ quy tính tổng các chữ số của số nguyên dương n.
+   Ví dụ: n = 2026 thì kết quả là 10.
+b. (1,0đ) Cho số nguyên dương n, hãy viết hàm đếm số lượng số nguyên tố từ 1
+   đến n và hàm tìm số nguyên tố nhỏ nhất lớn hơn n.
+   Ví dụ: n = 30 -> số lượng SNT: 10; SNT nhỏ nhất > 30: 31.
+
+Câu 2. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 15 phút]
+Cho mảng hai chiều a gồm m dòng n cột các số nguyên dương (chỉ số từ 0).
+a. (0,5đ) Viết hàm nhập, xuất mảng a.
+b. (0,5đ) Đếm xem mảng a có bao nhiêu số nguyên tố.
+c. (0,5đ) Tính tổng các phần tử trên từng dòng của mảng a.
+d. (0,5đ) Tìm giá trị lớn nhất trên từng dòng, sau đó tìm giá trị nhỏ nhất trong
+   các giá trị lớn nhất vừa tìm được (`min_max_row`).
+Ví dụ: m = 3, n = 4
+12   7  15  29
+ 4  19  10  22
+11   8  25  13
+- Kết quả câu b: 5 | câu c: 63  55  57 | câu d: 22.
+
+Câu 3. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 15 phút]
+Cho dãy n phân số f[0..n-1] (tử, mẫu nguyên dương):
+  struct fraction { int numerator; int denominator; };
+a. (0,5đ) Nhập và xuất dãy n phân số.
+b. (0,5đ) Đếm xem có bao nhiêu phân số đã tối giản.
+c. (0,5đ) Tính tổng n phân số (kết quả ở dạng phân số tối giản).
+d. (0,5đ) Sắp xếp dãy phân số theo chiều tăng dần.
+Ví dụ: n = 5; dãy: 4/6  5/3  7/12  8/8  9/15
+- Kết quả câu b: 2 | câu c: 271/60 | câu d: 7/12  9/15  4/6  8/8  5/3.
+
+Câu 4. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 15 phút]
+Cho chuỗi s chỉ chứa ký tự chữ cái và khoảng trắng (có thể có nhiều khoảng trắng
+ở đầu, cuối và giữa các từ).
+a. (1,0đ) Đếm số lượng từ và số lượng ký tự của mỗi từ trong chuỗi s.
+b. (1,0đ) Tìm một từ dài nhất và tách từ bên phải của chuỗi s.
+Ví dụ: s = "   C++   programming   is   very   fun   "
+- Kết quả câu a: 5 từ; độ dài: 3  11  2  4  3
+- Kết quả câu b: từ dài nhất: programming; từ bên phải: fun.
+
+Câu 5. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 20 phút]
+Cho file num_inp.txt: dòng đầu ghi n, dòng tiếp theo ghi n số nguyên dương.
+Đọc file và ghi vào file num_out.txt lần lượt trên 3 dòng:
+- (0,5đ) Dòng 1: số lượng số hoàn chỉnh trong dãy.
+- (0,5đ) Dòng 2: số lượng số nguyên tố trong dãy.
+- (1,0đ) Dòng 3: dãy số sau khi sắp xếp tăng dần.
+Ví dụ:
+[num_inp.txt]
+7
+18 6 23 11 28 7 15
+[num_out.txt]
+2
+3
+6 7 11 15 18 23 28
+
+=> CHỐT MỐC 8,0Đ ĐỀ 1: Làm chắc C1 (2,0) + C2 (2,0) + C3 (2,0) + C4a (1,0) +
+   C5 (đọc/ghi + đếm SNT + sort = 1,5) = 8,5đ. Phần 9–10đ: C4b + số hoàn chỉnh.
+
+
+--------------------------------------------------------------------------------
+ĐỀ THI THỬ SỐ 2 — CÂU CHƯA RA MỨC 8Đ + BIẾN THỂ HAY GẶP
+--------------------------------------------------------------------------------
+
+Câu 1. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 10 phút]
+a. (1,0đ) Dãy x_n định nghĩa: x_1 = 1, x_2 = 1, x_n = x_{n-1} + (n - 1)*x_{n-2} (n >= 3).
+   Viết hàm tính x_n bằng đệ quy và không dùng đệ quy.
+   Ví dụ: n = 7 -> x_7 = 156.
+b. (1,0đ) Nhập lặp lại đến khi N nguyên dương (`N > 0`), sau đó tính tổng tất cả
+   các ước số dương của N.
+   Ví dụ: N = 12 -> tổng ước dương = 28 (1 + 2 + 3 + 4 + 6 + 12).
+
+Câu 2. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 15 phút]
+Cho mảng một chiều gồm n số nguyên dương a[0..n-1] (mỗi số >= 10).
+a. (0,75đ) Đếm xem mảng có bao nhiêu số hoàn chỉnh và bao nhiêu số Armstrong.
+b. (0,50đ) Đếm xem có bao nhiêu cặp (i, j) với i < j có tổng a[i] + a[j] = s.
+c. (0,75đ) Đếm xem có bao nhiêu cặp (i, j) với i < j nguyên tố cùng nhau
+   (`gcd(a[i], a[j]) == 1`).
+Ví dụ: n = 9; mảng: 153  28  12  370  15  14  13  371  25; s = 27
+- Kết quả câu a: hoàn chỉnh: 1; Armstrong: 3
+- Kết quả câu b: 2
+- Kết quả câu c: 22
+
+Câu 3. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 15 phút]
+Trong mặt phẳng tọa độ OXY, cho n điểm P_i(x_i, y_i) tọa độ nguyên (đánh số từ 1).
+a. (0,75đ) Đếm số điểm thuộc mỗi góc phần tư (I, II, III, IV) và trên các trục.
+b. (0,75đ) Tìm một cặp điểm gần nhau nhất (xuất thứ tự 2 điểm và khoảng cách).
+c. (0,50đ) Đếm số điểm nằm phía trên, phía dưới và thuộc đường thẳng 3x + 4y + 1 = 0.
+Ví dụ: n = 6; các điểm: (2;3), (-3;4), (-2;-5), (4;-1), (0;5), (3;1)
+- Kết quả câu a: I: 2, II: 1, III: 1, IV: 1, trên trục: 1
+- Kết quả câu b: 1  6  2.23607
+- Kết quả câu c: trên: 5, dưới: 1, thuộc: 0
+
+Câu 4. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 15 phút]
+Cho chuỗi s gồm các ký tự chữ cái và khoảng trắng (có thể dư khoảng trắng ở đầu,
+cuối và giữa các từ).
+a. (1,0đ) Chuẩn hoá chuỗi s: xoá khoảng trắng thừa, viết hoa chữ cái đầu mỗi từ,
+   các chữ cái còn lại viết thường.
+b. (1,0đ) Đếm số nguyên âm và số phụ âm trong chuỗi sau chuẩn hoá.
+Ví dụ: s = "   hELLO   woRLD   from   SGU  "
+- Kết quả câu a: "Hello World From Sgu"
+- Kết quả câu b: nguyên âm: 5; phụ âm: 12
+
+Câu 5. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 20 phút]
+Cho file table.inp: dòng đầu ghi m, n; m dòng tiếp theo mỗi dòng n số nguyên.
+Đọc ma trận với chỉ số dòng, cột bắt đầu từ 1 và ghi vào file table.out:
+- (0,5đ) Dòng 1: giá trị lớn nhất (MAX) và giá trị nhỏ nhất (MIN) của bảng.
+- (0,75đ) Dòng 2: các cặp vị trí (dòng, cột) có giá trị bằng MAX.
+- (0,75đ) Dòng 3: tổng các phần tử trên từng cột của bảng.
+Ví dụ:
+[table.inp]
+3 4
+5 8 3 9
+2 7 8 4
+9 1 6 9
+[table.out]
+9 1
+(1,4) (3,1) (3,4)
+16 16 17 22
+
+=> CHỐT MỐC 8,0Đ ĐỀ 2: Ăn trọn C1 (2,0) + C2b,c & hoàn chỉnh (1,5) + C3 (2,0) +
+   C4b (1,0) + C5 (2,0) = 8,5đ. Phần 9–10đ: Armstrong + chuẩn hoá viết hoa C4a.
+
+
+--------------------------------------------------------------------------------
+ĐỀ THI THỬ SỐ 3 — TỔNG HỢP ÔN THÊM & SÁT CẤU TRÚC KHDL MỚI NHẤT
+--------------------------------------------------------------------------------
+
+Câu 1. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 10 phút]
+a. (1,0đ) Viết hàm đệ quy tính tổ hợp C(n, k) với C(n, 0) = C(n, n) = 1 và
+   C(n, k) = C(n-1, k-1) + C(n-1, k) khi 0 < k < n.
+   Ví dụ: n = 6, k = 2 -> C(6, 2) = 15.
+b. (1,0đ) Nhập số tiền vay t, số tháng vay m, lãi suất p (%/năm). Tính tổng số
+   tiền phải trả khi hết hạn theo số dư nợ giảm dần.
+   Ví dụ: t = 72000000, m = 12, p = 12 -> 76680000.
+
+Câu 2. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 15 phút]
+Cho bảng số nguyên dương a gồm m dòng n cột (chỉ số dòng và cột từ 1).
+a. (0,5đ) Tìm giá trị nhỏ nhất (MIN) và liệt kê tất cả vị trí (dòng, cột) đạt MIN.
+b. (0,75đ) Tính giá trị trung bình của mỗi dòng và mỗi cột (làm tròn 1 chữ số TP).
+c. (0,75đ) Sắp xếp toàn bộ các phần tử của bảng tăng dần từ trái sang phải,
+   từ trên xuống dưới.
+Ví dụ: m = 3, n = 4
+7   4   5   8
+3   8   4   3
+6   3  10   5
+- Kết quả câu a: MIN = 3 tại (2,1), (2,4), (3,2)
+- Kết quả câu b: TB dòng: 6.0  4.5  6.0 | TB cột: 5.3  5.0  6.3  5.3
+- Kết quả câu c:
+  3  3  3  4
+  4  5  5  6
+  7  8  8 10
+
+Câu 3. (2,0 điểm) [Mục tiêu: 2,0/2,0đ — 15 phút]
+Quản lý n thí sinh dự thi, mỗi thí sinh gồm: SBD (chuỗi), Họ tên (chuỗi),
+điểm Ngoại ngữ, điểm Cơ bản, điểm Cơ sở.
+a. (0,5đ) Liệt kê SBD các thí sinh có ít nhất một môn dưới 5 điểm.
+b. (0,75đ) Đếm số thí sinh có tất cả các môn >= 5 và tổng (Cơ bản + Cơ sở) >= 12.
+c. (0,75đ) Sắp xếp danh sách theo tổng điểm 3 môn giảm dần.
+Ví dụ: n = 4
+- SV01 | Nguyen Van An   | 7.5  6.5  7.0  (tổng 21.0)
+- SV02 | Tran Thi Binh   | 4.0  8.0  7.5  (tổng 19.5)
+- SV03 | Le Hoang Cuong  | 6.0  5.5  6.5  (tổng 18.0)
+- SV04 | Pham Minh Dung  | 8.0  7.0  8.5  (tổng 23.5)
+- Kết quả câu a: SV02 | câu b: 3 | câu c: SV04  SV01  SV02  SV03.
+
+Câu 4. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 15 phút]
+Cho file str_input.txt, mỗi dòng chứa một chuỗi (<= 512 ký tự, chuẩn 1 khoảng
+trắng giữa các từ). Viết chương trình đọc toàn bộ các dòng và ghi vào str_output.txt:
+a. (1,0đ) Từ bên phải nhất của mỗi dòng (mỗi từ một dòng).
+b. (1,0đ) Dòng cuối cùng ghi chuỗi có độ dài lớn nhất trong file.
+Ví dụ:
+[str_input.txt]
+Data Science and Artificial Intelligence
+Sai Gon University
+Basic Programming in C++
+[str_output.txt]
+Intelligence
+University
+C++
+Data Science and Artificial Intelligence
+
+Câu 5. (2,0 điểm) [Mục tiêu: 1,5–2,0/2,0đ — 15 phút]
+Cho tập tin input.txt chứa một chuỗi ký tự thường và khoảng trắng. Hãy thống kê
+tần suất xuất hiện của từng ký tự chữ cái (không tính khoảng trắng) theo thứ tự
+a..z và ghi kết quả ra output.txt.
+Ví dụ:
+[input.txt]
+hoc lap trinh c
+[output.txt]
+a 1 c 2 h 2 i 1 l 1 n 1 o 1 p 1 r 1 t 1
+
+=> CHỐT MỐC 8,0Đ ĐỀ 3: Làm trọn C1 (2,0) + C2a,b (1,25) + C3 (2,0) + C4 (2,0) +
+   C5 (2,0) = 9,25đ (hoặc ngay cả khi bỏ C2c vẫn đạt 9,25đ!).
+
+================================================================================
+                                     HẾT
+================================================================================
