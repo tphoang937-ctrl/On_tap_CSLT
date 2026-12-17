@@ -1,6 +1,7 @@
 /*
 **Câu 1 (2,0 điểm)**
-Cho mảng hai chiều a gồm m dòng và n cột, mỗi phần tử là một số nguyên dương. Chỉ số dòng và cột bắt đầu từ 0. Viết các hàm sau:
+Cho mảng hai chiều a gồm m dòng và n cột, mỗi phần tử là một số nguyên dương.
+Chỉ số dòng và cột bắt đầu từ 0. Viết các hàm sau:
 a. Hàm nhập số dòng m, số cột n và các phần tử của mảng; hàm xuất mảng.
 Gợi ý: void input_array(int a[maxm][maxn], int &m, int &n) và void output_array(int a[maxm][maxn], int m, int n).
 b. Hàm đếm số lượng số nguyên tố trong mảng a.
@@ -13,7 +14,6 @@ e. Hàm main gọi thực hiện các hàm trên.
 Ví dụ: m = 4, n = 6. Kết quả câu b là 7, câu c là 121 82 130 194, câu d là 28.
 */
 #include <iostream>
-#include <climits>
 using namespace std;
 const int maxm = 100;
 const int maxn = 100;
@@ -84,7 +84,6 @@ void tong(int a[maxm][maxn], int m, int n)
             temp += a[i][j];
         cout << "Tổng giá trị của hàng " << i << " là: " << temp << endl;
     }
-    cout << endl;
 }
 int min_max_row(int a[maxm][maxn], int m, int n)
 {
