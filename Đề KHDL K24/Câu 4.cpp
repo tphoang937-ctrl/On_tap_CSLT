@@ -15,6 +15,7 @@ struct PhanSo
 void nhap(PhanSo &ps);
 void xuat(PhanSo ps);
 PhanSo hieu(PhanSo ps1, PhanSo ps2);
+PhanSo toigian(PhanSo &ps);
 int main()
 {
     PhanSo ps1, ps2, ps3;
